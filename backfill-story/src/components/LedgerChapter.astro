@@ -1,0 +1,112 @@
+---
+import { ledgerEntries } from '../data/story';
+const money = (n: number) => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const p = ledgerEntries[0];
+---
+<section class="chapter ledger" id="ledger" data-theme="paper" aria-labelledby="ledger-title">
+  <div class="container">
+    <header class="chead">
+      <p class="tag" data-reveal="fade">04 / The ledger</p>
+      <div class="chead__row">
+        <h2 id="ledger-title" class="h2" data-split="lines">Every line remembers where it came from.</h2>
+        <p class="lead" data-reveal="up" data-delay="0.1">The ledger is append-only and balanced. Select any journal entry to trace it back through its canonical version, policy run, actor, executor, and idempotency key.</p>
+      </div>
+    </header>
+
+    <div class="explorer" data-explorer data-reveal="up">
+      <div class="explorer__toolbar">
+        <div class="explorer__searchwrap">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input type="search" class="explorer__search" placeholder="Search entries, memos, accounts" aria-label="Search ledger entries" data-ledger-search />
+        </div>
+        <div class="filters" role="group" aria-label="Filter ledger entries">
+          <button type="button" class="filter" data-ledger-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter" data-ledger-filter="revenue" aria-pressed="false">Revenue</button>
+          <button type="button" class="filter" data-ledger-filter="expenses" aria-pressed="false">Expenses</button>
+          <button type="button" class="filter" data-ledger-filter="bank" aria-pressed="false">Bank</button>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" data-ledger-rev checked />
+          <span class="toggle__track" aria-hidden="true"></span>
+          <span>Show reversals</span>
+        </label>
+        <div class="explorer__auto">
+          <span class="app__demo mono" data-ledger-demo-state><i aria-hidden="true"></i><span data-ledger-demo-label>Auto demo</span></span>
+          <button type="button" class="textbtn" data-ledger-auto aria-pressed="true">Pause demo</button>
+        </div>
+      </div>
+
+      <div class="explorer__grid">
+        <div class="ledger-tablewrap" data-lenis-prevent>
+          <table class="ltable">
+            <thead>
+              <tr>
+                <th scope="col" class="col-date">Date</th>
+                <th scope="col">Entry</th>
+                <th scope="col">Account</th>
+                <th scope="col" class="ta-r">Debit</th>
+                <th scope="col" class="ta-r">Credit</th>
+                <th scope="col" class="col-status">Status</th>
+              </tr>
+            </thead>
+            <tbody data-ledger-body>
+              {ledgerEntries.flatMap((e, ei) =>
+                e.lines.map((l, li) => (
+                  <tr
+                    class:list={['lrow', { 'is-selected': ei === 0 }]}
+                    data-entry={ei}
+                    data-rev={e.rev ? 'true' : 'false'}
+                    data-cat={e.category}
+                    data-search={`${e.id} ${e.date} ${e.memo} ${l.account} ${e.ref}`.toLowerCase()}
+                  >
+                    <td class="mono lrow__date col-date">{li === 0 ? e.date.slice(5) : ''}</td>
+                    <td class="lrow__entry">
+                      {li === 0 ? (
+                        <>
+                          <button type="button" class="lrow__btn mono" data-ledger-row={ei} aria-pressed={ei === 0 ? 'true' : 'false'}>{e.id}</button>
+                          <span class="lrow__memo">{e.memo}</span>
+                        </>
+                      ) : (
+                        <span class="lrow__cont mono" aria-hidden="true">↳ {e.ref}</span>
+                      )}
+                    </td>
+                    <td class="lrow__acct"><span class="mono lrow__code">{l.code}</span> {l.account}</td>
+                    <td class="mono ta-r lrow__dr">{l.debit != null ? money(l.debit) : ''}</td>
+                    <td class="mono ta-r lrow__cr">{l.credit != null ? money(l.credit) : ''}</td>
+                    <td class="lrow__status col-status">{li === 0 ? <span class={`pill pill--${e.status}`}>{e.status}</span> : ''}</td>
+                  </tr>
+                )),
+              )}
+            </tbody>
+          </table>
+          <p class="ledger-empty" data-ledger-empty hidden>No entries match. Clear the search or switch the filter.</p>
+        </div>
+
+        <aside class="prov" data-prov aria-live="polite" aria-label="Provenance of the selected entry">
+          <div class="prov__head">
+            <p class="panel__label mono">Provenance</p>
+            <span class="pill pill--posted" data-prov-status>{p.status}</span>
+          </div>
+          <h3 class="prov__id mono" data-prov-id>{p.id}</h3>
+          <p class="prov__memo" data-prov-memo>{p.memo}</p>
+          <ol class="chain" data-prov-chain>
+            <li class="chain__node"><span class="mono chain__k">Canonical version</span><strong data-prov-canon>{p.canonical}</strong></li>
+            <li class="chain__node"><span class="mono chain__k">Policy run</span><strong data-prov-policy>{p.policy}</strong></li>
+            <li class="chain__node"><span class="mono chain__k">Journal entry</span><strong data-prov-je>{p.id} · {p.lines.length} lines</strong></li>
+            <li class="chain__node"><span class="mono chain__k">Provenance</span><strong data-prov-lines>Dr and Cr linked to the same version</strong></li>
+          </ol>
+          <dl class="prov__facts">
+            <div><dt>Actor</dt><dd class="mono" data-prov-actor>{p.actor}</dd></div>
+            <div><dt>Executor</dt><dd class="mono" data-prov-executor>{p.executor}</dd></div>
+            <div><dt>Idempotency</dt><dd class="mono" data-prov-idem>{p.idempotency}</dd></div>
+            <div><dt>Causal identity</dt><dd class="mono" data-prov-causal>{p.causal}</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="explorer__foot">
+        <span class="mono" data-ledger-count aria-live="polite">7 entries · 14 lines</span>
+      </div>
+    </div>
+  </div>
+</section>

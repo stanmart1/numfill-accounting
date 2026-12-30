@@ -1,0 +1,79 @@
+---
+import { documents, featuredDocs } from '../data/story';
+---
+<section class="chapter docs" id="document" data-theme="paper" aria-labelledby="docs-title">
+  <div class="container">
+    <header class="chead">
+      <p class="tag" data-reveal="fade">01 / The document</p>
+      <div class="chead__row">
+        <h2 id="docs-title" class="h2" data-split="lines">What you record is never overwritten.</h2>
+        <p class="lead" data-reveal="up" data-delay="0.1">Twenty document types, from invoices and vendor bills to journal entries and recurring templates. Each one is stored as a canonical, versioned document before a policy can post it.</p>
+      </div>
+    </header>
+
+    <div class="docs__stage">
+      <div class="docs__stack" data-doc-stack aria-roledescription="carousel" aria-label="Featured document types">
+        {featuredDocs.map((d, i) => (
+          <article
+            class="doccard"
+            data-doc-card
+            data-index={i}
+            tabindex="0"
+            aria-label={`${d.name}: ${d.detail}`}
+          >
+            <div class="doccard__top">
+              <span class="doccard__code mono">{d.code}</span>
+              <span class="doccard__no mono">{String(i + 1).padStart(2, '0')} / 06</span>
+            </div>
+            <h3 class="doccard__name">{d.name}</h3>
+            <p class="doccard__detail">{d.detail}</p>
+            <div class="doccard__rule" aria-hidden="true"></div>
+            <div class="doccard__foot">
+              <span class="mono">canonical · versioned</span>
+              <span class="doccard__stamp mono" aria-hidden="true">v1</span>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="docs__side">
+        <p class="docs__note">Bring a document forward. Every edit creates a new canonical version; the previous version stays in history.</p>
+        <div class="docs__controls">
+          <button class="iconbtn" type="button" data-doc-prev aria-label="Previous document"><span aria-hidden="true">←</span></button>
+          <span class="mono docs__count" data-doc-count aria-live="polite">01 / 06 · Invoices</span>
+          <button class="iconbtn" type="button" data-doc-next aria-label="Next document"><span aria-hidden="true">→</span></button>
+        </div>
+        <ul class="docs__mini" aria-label="Jump to a featured document">
+          {featuredDocs.map((d, i) => (
+            <li>
+              <button type="button" data-doc-jump={i} aria-label={`${d.code} — show ${d.name}`} aria-pressed={i === 0 ? 'true' : 'false'}>
+                <span class="mono">{d.code}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div class="docs__auto">
+          <span class="app__demo mono" data-doc-demo-state><i aria-hidden="true"></i><span data-doc-demo-label>Auto demo</span></span>
+          <button type="button" class="textbtn" data-doc-auto aria-pressed="true">Pause demo</button>
+        </div>
+      </div>
+    </div>
+
+    <details class="drawer" data-reveal="up">
+      <summary>
+        <span class="drawer__title">All 20 document types</span>
+        <span class="drawer__hint mono">Expand the ledger index</span>
+        <span class="drawer__plus" aria-hidden="true"></span>
+      </summary>
+      <ol class="docindex">
+        {documents.map((d, i) => (
+          <li class="docindex__item">
+            <span class="docindex__n mono">{String(i + 1).padStart(2, '0')}</span>
+            <span class="docindex__name">{d.name}</span>
+            <span class="docindex__detail">{d.detail}</span>
+          </li>
+        ))}
+      </ol>
+    </details>
+  </div>
+</section>

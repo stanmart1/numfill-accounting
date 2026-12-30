@@ -1,0 +1,61 @@
+---
+const gates = [
+  { name: 'Document', body: 'An invoice, bill, expense, or journal entry enters as a posting payload.' },
+  { name: 'Reactor', body: 'An atomic workflow/reactor pipeline validates and applies it. Invalid payloads go to quarantine instead of corrupting the books.' },
+  { name: 'Canonical version', body: 'The document is stored as an immutable canonical version. An edit creates a new version; the previous one stays.' },
+  { name: 'Policy run', body: 'A policy worker evaluates the canonical version and writes journal entries and lines.' },
+  { name: 'Journal entry', body: 'Balanced debits and credits, with accounts referenced by UUID and full attribution.' },
+  { name: 'Balanced lines', body: 'Every entry balances before it posts. Provenance links each line back to its canonical version and policy run.' },
+];
+---
+<section class="chapter posting" id="posting" data-theme="ink" data-bg="field" data-posting aria-labelledby="posting-title">
+  <div class="posting__sticky">
+    <div class="container posting__grid">
+      <div class="posting__copy">
+        <p class="tag">03 / The posting</p>
+        <h2 id="posting-title" class="h2">Nothing reaches the ledger by accident.</h2>
+        <p class="lead">Every posting document flows through an atomic reactor pipeline. A policy worker evaluates each canonical version and writes balanced journal entries. Invalid payloads go to quarantine.</p>
+        <div class="posting__readout" aria-live="polite">
+          <p class="mono posting__step" data-pipe-step>Step 01 / 06</p>
+          <h3 class="posting__name" data-pipe-name>Document</h3>
+          <p class="posting__body" data-pipe-body>An invoice, bill, expense, or journal entry enters as a posting payload.</p>
+        </div>
+        <div class="posting__controls">
+          <button type="button" class="switchbtn" data-pipe-invalid aria-pressed="false">
+            <span class="switchbtn__dot" aria-hidden="true"></span>
+            Send an invalid payload
+          </button>
+          <button type="button" class="textbtn" data-pipe-play hidden>Run the pipeline</button>
+        </div>
+      </div>
+
+      <div class="posting__stage">
+        <div class="pipe" data-pipe>
+          <div class="pipe__track">
+            <svg class="pipe__svg" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+              <path class="pipe__path pipe__path--base" d="M 0 90 L 1200 90" />
+              <path class="pipe__path pipe__path--main" data-pipe-path d="M 100 90 C 160 36, 240 36, 300 90 S 440 144, 500 90 S 640 36, 700 90 S 840 144, 900 90 S 1040 36, 1100 90 L 1140 90" vector-effect="non-scaling-stroke" />
+              <path class="pipe__path pipe__path--branch" data-pipe-branch d="M 300 82 C 300 120, 300 140, 300 168" vector-effect="non-scaling-stroke" />
+            </svg>
+            <div class="pipe__token" data-pipe-token aria-hidden="true"><span></span></div>
+            <ol class="pipe__gates">
+              {gates.map((g, i) => (
+                <li class="gate" data-gate={i}>
+                  <button type="button" class="gate__btn" data-gate-btn={i} aria-label={`Gate ${String(i + 1).padStart(2, '0')} · ${g.name}`}>
+                    <span class="gate__num mono">{String(i + 1).padStart(2, '0')}</span>
+                  </button>
+                  <span class="gate__name">{g.name}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div class="quarantine" data-quarantine>
+            <span class="mono quarantine__tag">Quarantine</span>
+            <p>Invalid payloads are held here instead of silently corrupting the books.</p>
+          </div>
+          <p class="pipe__hint mono" data-pipe-hint>Scroll to move the entry through the pipeline. Tap a gate to read what it keeps.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

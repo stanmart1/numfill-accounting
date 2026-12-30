@@ -1,0 +1,130 @@
+---
+---
+<section class="chapter correction" id="correction" data-theme="ink" data-bg="field" aria-labelledby="corr-title" data-corr>
+  <div class="container">
+    <header class="chead">
+      <p class="tag" data-reveal="fade">05 / The correction</p>
+      <div class="chead__row">
+        <h2 id="corr-title" class="h2" data-split="lines">Mistakes are recorded, not erased.</h2>
+        <p class="lead" data-reveal="up" data-delay="0.1">JE-2043 posted Office supplies at $892.40. The bill says $945.00. Other systems rewrite the old number in place. Numfill appends a reversal and a repost, and keeps all three lines in view.</p>
+      </div>
+    </header>
+
+    <div class="corr__grid">
+      <div class="corr__controls">
+        <form class="corr__form" data-corr-form>
+          <label class="flabel" for="corr-amount">Correct the bill total</label>
+          <div class="amountfield">
+            <span aria-hidden="true">$</span>
+            <input id="corr-amount" class="mono" type="number" inputmode="decimal" min="0.01" step="0.01" value="945.00" data-corr-input />
+          </div>
+          <div class="corr__btns">
+            <button type="submit" class="btn btn--accent" data-corr-run>
+              <span>Reverse &amp; repost</span>
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="btn btn--ghost" data-corr-reset>Reset</button>
+          </div>
+        </form>
+
+        <div class="bal" aria-label="Debits and credits posted">
+          <div class="bal__head"><span class="mono">Debits posted</span><span class="mono">Credits posted</span></div>
+          <div class="bal__bars" aria-hidden="true">
+            <span class="bal__bar bal__bar--dr" data-bal-dr></span>
+            <span class="bal__bar bal__bar--cr" data-bal-cr></span>
+          </div>
+          <div class="bal__nums">
+            <span class="mono" data-bal-dr-num>$892.40</span>
+            <span class="bal__eq mono">Dr = Cr</span>
+            <span class="mono" data-bal-cr-num>$892.40</span>
+          </div>
+        </div>
+
+        <div class="corr__compare">
+          <button type="button" class="switchbtn" data-corr-compare aria-pressed="false">
+            <span class="switchbtn__dot" aria-hidden="true"></span>
+            Compare: rewrite in place
+          </button>
+          <p class="corr__hint">Toggle to see what an in-place edit would cost.</p>
+        </div>
+
+      </div>
+
+      <div class="corr__sheetwrap">
+        <div class="corr__sheet" data-corr-sheet>
+          <div class="sheet__head">
+            <span class="mono">General ledger · Wavelength Labs</span>
+            <span class="mono">Dec 2026</span>
+          </div>
+
+          <div class="cgroup cgroup--orig">
+            <div class="cgroup__head">
+              <span class="mono">JE-2043 · 2026-12-06</span>
+              <span class="pill pill--posted">original · kept</span>
+            </div>
+            <p class="cgroup__memo">Vendor bill BILL-0318 · Pacific Paper Co.</p>
+            <div class="cline"><span class="mono cline__dc">Dr</span><span>Office supplies</span><span class="mono num">892.40</span></div>
+            <div class="cline"><span class="mono cline__dc">Cr</span><span>Accounts payable</span><span class="mono num">892.40</span></div>
+          </div>
+
+          <div class="cgroup cgroup--rev" data-cgroup="rev" hidden>
+            <div class="cgroup__head">
+              <span class="mono">JE-2046 · 2026-12-18</span>
+              <span class="pill pill--reversal">reversal appended</span>
+            </div>
+            <p class="cgroup__memo">Reverses JE-2043 in full. Nothing is removed.</p>
+            <div class="cline"><span class="mono cline__dc">Cr</span><span>Office supplies</span><span class="mono num">-892.40</span></div>
+            <div class="cline"><span class="mono cline__dc">Dr</span><span>Accounts payable</span><span class="mono num">892.40</span></div>
+          </div>
+
+          <div class="cgroup cgroup--rep" data-cgroup="rep" hidden>
+            <div class="cgroup__head">
+              <span class="mono">JE-2047 · 2026-12-18</span>
+              <span class="pill pill--repost">repost appended</span>
+            </div>
+            <p class="cgroup__memo">Reposts the corrected amount with line-level provenance.</p>
+            <div class="cline"><span class="mono cline__dc">Dr</span><span>Office supplies</span><span class="mono num" data-rep-dr>945.00</span></div>
+            <div class="cline"><span class="mono cline__dc">Cr</span><span>Accounts payable</span><span class="mono num" data-rep-cr>945.00</span></div>
+          </div>
+
+          <div class="sheet__foot">
+            <span class="sheet__bal" data-corr-badge><i aria-hidden="true"></i> Dr = Cr · balanced</span>
+            <span class="mono" data-corr-totals>Dr 892.40 · Cr 892.40</span>
+          </div>
+        </div>
+
+        <div class="compare" data-corr-compareview hidden>
+          <div class="compare__pane compare__pane--old">
+            <p class="panel__label mono">Rewrite in place · what others do</p>
+            <div class="compare__sheet">
+              <div class="compare__row"><span>Office supplies</span><span class="mono compare__old">892.40</span><span class="mono compare__new">945.00</span></div>
+              <div class="compare__row"><span>Accounts payable</span><span class="mono compare__old">892.40</span><span class="mono compare__new">945.00</span></div>
+            </div>
+            <p>No reversal. No repost. The old amount disappears and the audit trail points at a number that changed.</p>
+            <ul class="compare__lost">
+              <li>Prior amount overwritten</li>
+              <li>Closed-period checks bypassed</li>
+              <li>Provenance no longer matches</li>
+            </ul>
+          </div>
+          <div class="compare__pane compare__pane--new">
+            <p class="panel__label mono">Reverse &amp; repost · Numfill</p>
+            <div class="compare__sheet">
+              <div class="compare__row"><span>Original</span><span class="mono">892.40</span></div>
+              <div class="compare__row"><span>Reversal</span><span class="mono neg">-892.40</span></div>
+              <div class="compare__row"><span>Repost</span><span class="mono pos">945.00</span></div>
+            </div>
+            <p>Three entries, one story. Every line links back to its canonical version and policy run.</p>
+            <ul class="compare__keep">
+              <li>Original stays visible</li>
+              <li>Reversal balances the old amount</li>
+              <li>Repost carries the right amount</li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="corr__status" data-corr-status aria-live="polite">Original entry posted. Press Reverse &amp; repost to correct it.</p>
+      </div>
+    </div>
+  </div>
+</section>

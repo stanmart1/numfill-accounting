@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Interlude from '../components/Interlude.astro';
+import DocumentChapter from '../components/DocumentChapter.astro';
+import ApprovalChapter from '../components/ApprovalChapter.astro';
+import PostingChapter from '../components/PostingChapter.astro';
+import LedgerChapter from '../components/LedgerChapter.astro';
+import CorrectionChapter from '../components/CorrectionChapter.astro';
+import LockChapter from '../components/LockChapter.astro';
+import ReportsChapter from '../components/ReportsChapter.astro';
+import SecurityChapter from '../components/SecurityChapter.astro';
+import ExtensionChapter from '../components/ExtensionChapter.astro';
+import { chapters } from '../data/story';
+---
+<Base page="home">
+  <nav class="rail" aria-label="Chapters" data-rail>
+    {chapters.map((c) => (
+      <a class="rail__item" href={`#${c.id}`} data-rail-link={c.id} aria-label={`${c.num} ${c.name}`}>
+        <span class="rail__label">{c.short}</span>
+        <span class="rail__dot" aria-hidden="true"></span>
+        <span class="rail__num mono" aria-hidden="true">{c.num}</span>
+      </a>
+    ))}
+  </nav>
+
+  <Hero />
+  <Interlude />
+  <DocumentChapter />
+  <ApprovalChapter />
+  <PostingChapter />
+  <LedgerChapter />
+  <CorrectionChapter />
+  <LockChapter />
+  <ReportsChapter />
+  <SecurityChapter />
+  <ExtensionChapter />
+</Base>

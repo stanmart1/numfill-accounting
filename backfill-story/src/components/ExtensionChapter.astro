@@ -1,0 +1,100 @@
+---
+import { api, codeTabs, apiEndpoints, scopeCapabilities, stack, obanQueues, obanCron } from '../data/story';
+const first = apiEndpoints[0];
+---
+<section class="chapter extension" id="extension" data-theme="ink" data-bg="field" aria-labelledby="ext-title" data-extension>
+  <div class="container">
+    <header class="chead">
+      <p class="tag" data-reveal="fade">09 / The extension</p>
+      <div class="chead__row">
+        <h2 id="ext-title" class="h2" data-split="lines">An API and a connector contract, not a black box.</h2>
+        <p class="lead" data-reveal="up" data-delay="0.1">A compile-time OpenAPI 3.1 spec powers /docs/api, /v1 routes, bearer tokens with scopes, idempotent writes, and a generated TypeScript client. Connector SDK v1 covers bank accounts and bank transactions only, on purpose.</p>
+      </div>
+    </header>
+
+    <div class="ext__grid">
+      <div class="term" data-term data-reveal="up">
+        <div class="term__bar">
+          <div class="app__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="term__title mono">API workbench</span>
+          <button type="button" class="term__copy textbtn" data-copy data-copy-src="term-code">Copy</button>
+        </div>
+        <div class="term__tabs" role="tablist" aria-label="Code examples">
+          {(['curl', 'TypeScript', 'webhook'] as const).map((t, i) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              class:list={['term__tab', { 'is-active': i === 0 }]}
+              data-code-tab={t.toLowerCase()}
+            >{t}</button>
+          ))}
+        </div>
+        <pre class="term__code" tabindex="0" aria-label="Code example"><code id="term-code" data-code-block>{codeTabs.curl}</code></pre>
+
+        <div class="sim" aria-label="Request simulator">
+          <div class="sim__controls">
+            <label class="flabel" for="sim-endpoint">Endpoint</label>
+            <select id="sim-endpoint" class="sim__select mono" data-sim-select>
+              {apiEndpoints.map((e) => <option value={e.id}>{e.method} {e.path}</option>)}
+            </select>
+            <button type="button" class="btn btn--accent btn--sm" data-sim-send>
+              <span>Send request</span>
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+          <div class="sim__meta mono">
+            <span data-sim-scope>Scope · {first.scope}</span>
+            <span data-sim-idem>Idempotency-Key · idem_7f3a91c2</span>
+          </div>
+          <div class="sim__out">
+            <div class="sim__status mono" data-sim-status aria-live="polite">Ready · {first.method} {first.path}</div>
+            <pre class="sim__body mono" tabindex="0" aria-label="Simulated API response"><code data-sim-body>Press Send request to see an illustrative typed response.</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="ext__side">
+        <div class="scope" data-scope-checker data-reveal="up">
+          <p class="panel__label mono">Connector contract v1 checker</p>
+          <p class="scope__intro">Pick a capability to see whether it is in the v1 contract. Supported: bank accounts and bank transactions, with host-owned credentials, checkpoints, IDs, persistence, and financial writes.</p>
+          <div class="scope__chips" role="group" aria-label="Connector capabilities">
+            {scopeCapabilities.map((c) => (
+              <button type="button" class="scope__chip mono" data-scope={c.supported ? 'in' : 'out'} data-scope-name={c.name} aria-pressed="false">{c.name}</button>
+            ))}
+          </div>
+          <p class="scope__verdict mono" data-scope-verdict aria-live="polite">Choose a capability</p>
+        </div>
+
+        <div class="ext__lists">
+          <details class="drawer drawer--inline" open>
+            <summary>
+              <span class="drawer__title">API facts</span>
+              <span class="drawer__hint mono">8 conventions</span>
+              <span class="drawer__plus" aria-hidden="true"></span>
+            </summary>
+            <ul class="factlist">
+              {api.map((a) => <li><strong>{a.title}</strong><span>{a.body}</span></li>)}
+            </ul>
+          </details>
+          <details class="drawer drawer--inline">
+            <summary>
+              <span class="drawer__title">Stack &amp; background jobs</span>
+              <span class="drawer__hint mono">Oban queues · cron</span>
+              <span class="drawer__plus" aria-hidden="true"></span>
+            </summary>
+            <div class="stacklist">
+              <p class="panel__label mono">Stack</p>
+              <ul class="chips chips--wrap">{stack.map((s) => <li>{s}</li>)}</ul>
+              <p class="panel__label mono">Oban queues</p>
+              <ul class="chips chips--wrap">{obanQueues.map((q) => <li class="mono">{q}</li>)}</ul>
+              <p class="panel__label mono">Oban cron</p>
+              <ul class="dotlist">{obanCron.map((c) => <li>{c}</li>)}</ul>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

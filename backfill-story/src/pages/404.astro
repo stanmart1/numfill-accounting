@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Not in the ledger"
+  description="That page is not in the ledger. Head back to the overview or open the correction sandbox."
+  page="404"
+>
+  <section class="notfound chapter" data-theme="ink" data-bg="field" aria-labelledby="nf-title">
+    <div class="container notfound__grid">
+      <div class="notfound__copy">
+        <p class="tag" data-reveal="fade" data-intro>404 / Page not found</p>
+        <h1 id="nf-title" class="h2 notfound__title" data-split="lines" data-intro>Not in the ledger.</h1>
+        <p class="lead" data-reveal="up" data-intro data-delay="0.1">The address you asked for is missing from the books. Nothing was overwritten; this line was never posted.</p>
+        <div class="notfound__links" data-reveal="up" data-intro data-delay="0.18">
+          <a class="btn btn--accent" href="/"><span>Back to the overview</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="/sandbox/"><span>Open the correction playground</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+
+      <div class="notfound__art" aria-hidden="true">
+        <div class="nf-sheet">
+          <div class="nf-row"><span class="mono">01</span><i></i><em class="mono">posted</em></div>
+          <div class="nf-row"><span class="mono">02</span><i></i><em class="mono">posted</em></div>
+          <div class="nf-row nf-row--gap"><span class="mono">03</span><b></b><em class="mono">missing</em></div>
+          <div class="nf-row"><span class="mono">04</span><i></i><em class="mono">posted</em></div>
+          <div class="nf-row"><span class="mono">05</span><i></i><em class="mono">posted</em></div>
+          <svg class="nf-line" viewBox="0 0 520 30" preserveAspectRatio="none">
+            <path pathLength="1" d="M4 15 H250 C280 15 280 4 306 4 H516" />
+            <path pathLength="1" d="M4 15 H516" class="nf-line__base" />
+          </svg>
+          <p class="nf-caption mono">This entry cannot be found. The rest of the ledger is intact.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</Base>

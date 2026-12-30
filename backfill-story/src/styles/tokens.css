@@ -1,0 +1,181 @@
+/* Numfill Story: The Long Entry. Design tokens and font faces. */
+
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/switzer-300-normal.woff2') format('woff2');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/switzer-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/switzer-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/switzer-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Switzer';
+  src: url('/fonts/switzer-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Spline Sans Mono';
+  src: url('/fonts/spline-sans-mono-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Spline Sans Mono';
+  src: url('/fonts/spline-sans-mono-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Spline Sans Mono';
+  src: url('/fonts/spline-sans-mono-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Core palette */
+  --ink: #0e1211;
+  --ink-2: #141b19;
+  --ink-3: #1b2421;
+  --paper: #f4f1e8;
+  --paper-2: #e7e1d3;
+  --paper-3: #dad2c0;
+  --sand: #ebe4d4;
+  --ink-muted: #4e5a54;
+  --paper-muted: #a7b3ac;
+  --accent: #1f5a45;
+  --accent-soft: #2f7d60;
+  --accent-bright: #6fc3a2;
+  --red: #a3382b;
+  --red-bright: #ea6a57;
+  --amber: #b0782a;
+  --amber-bright: #d7a65a;
+  --line-dark: rgb(16 20 19 / 0.18);
+  --line-dark-2: rgb(16 20 19 / 0.1);
+  --line-light: rgb(244 241 232 / 0.16);
+  --line-light-2: rgb(244 241 232 / 0.08);
+
+  /* Type */
+  --f-body: 'Switzer', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-mono: 'Spline Sans Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --t-display: clamp(3.05rem, 8.7vw, 8.6rem);
+  --t-h2: clamp(2.1rem, 5vw, 4.35rem);
+  --t-h3: clamp(1.28rem, 1.9vw, 1.7rem);
+  --t-lead: clamp(1.05rem, 1.4vw, 1.3rem);
+  --t-body: clamp(0.97rem, 0.3vw + 0.9rem, 1.05rem);
+  --t-s: 0.875rem;
+  --t-xs: 0.76rem;
+  --t-mono: 0.78rem;
+
+  /* Space and shape */
+  --gutter: clamp(1.05rem, 3.2vw, 2.75rem);
+  --max: 1440px;
+  --radius: 2px;
+  --u: 0.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.87, 0, 0.13, 1);
+
+  /* Depth */
+  --z-content: 1;
+  --z-header: 60;
+  --z-rail: 55;
+  --z-curtain: 90;
+  --z-cursor: 95;
+  --z-loader: 100;
+  --z-palette: 110;
+}
+
+[data-theme='ink'] {
+  --c-bg: var(--ink);
+  --c-fg: var(--paper);
+  --c-muted: var(--paper-muted);
+  --c-soft: rgb(244 241 232 / 0.72);
+  --c-line: var(--line-light);
+  --c-line-2: var(--line-light-2);
+  --c-panel: #121917;
+  --c-panel-2: #19221f;
+  --c-panel-3: #202b27;
+  --c-chip: rgb(244 241 232 / 0.06);
+  --c-chip-strong: rgb(244 241 232 / 0.12);
+  --c-accent: var(--accent-bright);
+  --c-accent-solid: #2b765b;
+  --c-on-accent: #f4f1e8;
+  --c-red: var(--red-bright);
+  --c-red-solid: #b8453a;
+  --c-amber: var(--amber-bright);
+  --c-glow: rgb(111 195 162 / 0.16);
+  color: var(--c-fg);
+}
+
+[data-theme='paper'] {
+  --c-bg: var(--paper);
+  --c-fg: var(--ink);
+  --c-muted: var(--ink-muted);
+  --c-soft: rgb(16 20 19 / 0.74);
+  --c-line: var(--line-dark);
+  --c-line-2: var(--line-dark-2);
+  --c-panel: var(--paper-2);
+  --c-panel-2: #efeade;
+  --c-panel-3: #e2dccc;
+  --c-chip: rgb(16 20 19 / 0.055);
+  --c-chip-strong: rgb(16 20 19 / 0.11);
+  --c-accent: var(--accent);
+  --c-accent-solid: var(--accent);
+  --c-on-accent: #f4f1e8;
+  --c-red: var(--red);
+  --c-red-solid: var(--red);
+  --c-amber: #8a5a17;
+  --c-glow: rgb(31 90 69 / 0.1);
+  color: var(--c-fg);
+}
+
+[data-theme='sand'] {
+  --c-bg: var(--sand);
+  --c-fg: var(--ink);
+  --c-muted: #46524c;
+  --c-soft: rgb(16 20 19 / 0.74);
+  --c-line: rgb(16 20 19 / 0.2);
+  --c-line-2: rgb(16 20 19 / 0.1);
+  --c-panel: var(--paper);
+  --c-panel-2: #f1ece0;
+  --c-panel-3: #e3dccb;
+  --c-chip: rgb(16 20 19 / 0.055);
+  --c-chip-strong: rgb(16 20 19 / 0.11);
+  --c-accent: var(--accent);
+  --c-accent-solid: var(--accent);
+  --c-on-accent: #f4f1e8;
+  --c-red: var(--red);
+  --c-red-solid: var(--red);
+  --c-amber: #8a5a17;
+  --c-glow: rgb(31 90 69 / 0.1);
+  color: var(--c-fg);
+}

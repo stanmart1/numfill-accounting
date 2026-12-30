@@ -1,0 +1,137 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { site, chapters } from '../data/story';
+import Loader from '../components/Loader.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import '../styles/tokens.css';
+import '../styles/engine.css';
+import '../styles/story.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  page?: string;
+}
+const { title, description = site.description, image = '/og.png', page = 'home' } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.role}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const ogImage = new URL(image, Astro.site ?? site.url).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: site.name,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'Linux (Docker, linux/amd64)',
+  softwareVersion: site.version,
+  description: site.description,
+  url: site.url,
+  license: 'https://www.gnu.org/licenses/agpl-3.0.html',
+};
+const paletteItems: Array<{ kind: string; label: string; hint: string; href?: string; action?: string; meta: string }> = [
+  ...chapters.map((c) => ({ kind: 'Chapter', label: c.name, hint: `${c.num} · chapter`, href: `/#${c.id}`, meta: c.num })),
+  { kind: 'Page', label: 'The correction playground', hint: 'Interactive sandbox', href: '/sandbox/', meta: '→' },
+  { kind: 'Action', label: 'Copy demo command', hint: './scripts/demo', action: 'copy-demo', meta: '⌘' },
+  { kind: 'Link', label: 'Security contact', hint: site.securityEmail, href: `mailto:${site.securityEmail}`, meta: '@' },
+];
+---
+<!doctype html>
+<html lang="en" transition:animate="none">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0e1211" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <link rel="preload" href="/fonts/switzer-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/switzer-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/spline-sans-mono-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+        var conn = navigator.connection || {};
+        var probe = document.createElement('canvas');
+        var noGl = !!conn.saveData || (!probe.getContext('webgl2') && !probe.getContext('webgl'));
+        if (noGl) document.documentElement.classList.add('no-gl');
+      } else {
+        document.documentElement.classList.add('no-gl');
+      }
+    </script>
+    <ClientRouter fallback="swap" />
+  </head>
+  <body data-page={page}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="gl" transition:persist="gl" aria-hidden="true"></div>
+    <div id="curtain" transition:persist="curtain" aria-hidden="true"><div class="curtain__panel"><span>Numfill</span></div></div>
+    <Loader />
+    <script is:inline>
+      if (matchMedia('(max-width: 900px)').matches) document.getElementById('loader')?.remove();
+    </script>
+    <SiteHeader />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    <button class="totop" type="button" data-totop aria-label="Back to top" title="Back to top">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M10 16V4M4.5 9.5 10 4l5.5 5.5" />
+      </svg>
+    </button>
+
+    <div id="palette" class="palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+      <div class="palette__scrim" data-palette-close></div>
+      <div class="palette__box">
+        <div class="palette__inputwrap">
+          <svg class="palette__icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <input id="palette-input" class="palette__input" type="text" placeholder="Jump to a chapter, page, or action" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="Search chapters, pages, and actions" />
+          <kbd class="palette__esc">esc</kbd>
+        </div>
+        <ul id="palette-list" class="palette__list" role="listbox" aria-label="Palette results">
+          {paletteItems.map((it) => (
+            <li
+              class="palette__item"
+              role="option"
+              aria-selected="false"
+              id={`pal-${it.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
+              data-palette-item
+              data-kind={it.kind}
+              data-href={it.href}
+              data-action={it.action}
+              data-search={`${it.label} ${it.hint} ${it.kind}`.toLowerCase()}
+            >
+              <span class="palette__meta" aria-hidden="true">{it.meta}</span>
+              <span class="palette__label">{it.label}</span>
+              <span class="palette__hint">{it.hint}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="palette__empty" hidden>No match. Try "ledger", "sandbox", or "approval".</p>
+        <div class="palette__foot" aria-hidden="true">
+          <span><kbd>↑</kbd><kbd>↓</kbd> move</span>
+          <span><kbd>↵</kbd> open</span>
+          <span><kbd>esc</kbd> close</span>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      import { start } from '../engine/astro';
+      import { setupMotion } from '../motion/setup';
+      import { initApp } from '../story/app';
+      start(setupMotion);
+      initApp();
+    </script>
+  </body>
+</html>

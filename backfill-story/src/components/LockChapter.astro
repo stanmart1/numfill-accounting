@@ -1,0 +1,78 @@
+---
+---
+<section class="chapter lock" id="lock" data-theme="paper" aria-labelledby="lock-title" data-lock>
+  <div class="container">
+    <header class="chead">
+      <p class="tag" data-reveal="fade">06 / The lock</p>
+      <div class="chead__row">
+        <h2 id="lock-title" class="h2" data-split="lines">Close a month. It stays closed.</h2>
+        <p class="lead" data-reveal="up" data-delay="0.1">Period-close settings, posting-period checks, planner closed-period invariants, and forward-date rules protect closed periods. Corrections are forward-only, linked back to what they fix.</p>
+      </div>
+    </header>
+
+    <div class="lock__grid">
+      <div class="lock__copy">
+        <p>Pick a period, then try to post a correction or a backdated edit. Closed months refuse it. Open months accept forward-dated entries that still point back to the original.</p>
+        <ul class="lock__facts">
+          <li><span class="mono">Invariant</span> Planner closed-period invariant fails closed.</li>
+          <li><span class="mono">Rule</span> Forward-date rules keep corrections in open periods.</li>
+          <li><span class="mono">Audit</span> A closed month's entries are never touched.</li>
+        </ul>
+      </div>
+
+      <div class="lockpanel" data-lockpanel>
+        <div class="lockpanel__tabs" role="group" aria-label="Choose a posting period">
+          <button type="button" class="month" data-month="0" aria-pressed="false"><span class="mono">Oct 2026</span><em>closed</em></button>
+          <button type="button" class="month" data-month="1" aria-pressed="false"><span class="mono">Nov 2026</span><em>closed</em></button>
+          <button type="button" class="month is-active" data-month="2" aria-pressed="true"><span class="mono">Dec 2026</span><em>closed</em></button>
+          <button type="button" class="month month--open" data-month="3" aria-pressed="false"><span class="mono">Jan 2027</span><em>open</em></button>
+        </div>
+
+        <div class="lockpanel__sheet">
+          <div class="locksheet__head">
+            <div>
+              <p class="panel__label mono">Posting period</p>
+              <h3 class="locksheet__month" data-lock-month>December 2026</h3>
+            </div>
+            <span class="pill pill--void" data-lock-state data-state="closed">closed</span>
+          </div>
+
+          <div class="locksheet__entry">
+            <p class="mono locksheet__meta">JE-2043 · Office supplies → Accounts payable</p>
+            <label class="locksheet__memo" for="lock-amount">Correct BILL-0318 from 892.40 to</label>
+            <div class="amountfield amountfield--inline">
+              <span aria-hidden="true">$</span>
+              <input id="lock-amount" class="mono" type="number" min="0.01" max="999999" step="0.01" value="945.00" data-lock-amount />
+            </div>
+            <div class="locksheet__actions">
+              <button type="button" class="btn btn--accent" data-lock-post>
+                <span data-lock-post-label>Post to December 2026</span>
+                <span class="btn__arrow" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="textbtn" data-lock-forward hidden>Move to the open period →</button>
+            </div>
+          </div>
+
+          <p class="lockmsg" data-lock-msg aria-live="polite">December 2026 is closed. A backdated edit will be refused.</p>
+
+          <div class="forward" data-lock-forwardrow hidden>
+            <p class="mono forward__tag">Forward correction · Jan 04, 2027</p>
+            <p class="forward__text">Dr Office supplies <span class="mono" data-fwd-amt>945.00</span> · Cr Accounts payable <span class="mono" data-fwd-amt>945.00</span></p>
+            <p class="forward__link mono">Linked to JE-2043 · Dec 2026 left untouched</p>
+          </div>
+        </div>
+          <div class="seal" data-lock-seal aria-hidden="true">
+            <svg viewBox="0 0 200 200">
+              <defs><path id="sealArc" d="M 100 104 m -64 0 a 64 64 0 1 1 128 0" fill="none" /></defs>
+              <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="4" />
+              <circle cx="100" cy="100" r="74" fill="none" stroke="currentColor" stroke-width="1.2" />
+              <text class="seal__arc"><textPath href="#sealArc" startOffset="50%" text-anchor="middle">NUMFILL · PERIOD CLOSE</textPath></text>
+              <text x="100" y="104" text-anchor="middle" class="seal__big">CLOSED</text>
+              <text x="100" y="132" text-anchor="middle" class="seal__mono" data-seal-month>DEC 2026</text>
+            </svg>
+          </div>
+
+      </div>
+    </div>
+  </div>
+</section>

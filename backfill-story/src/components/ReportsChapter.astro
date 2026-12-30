@@ -1,0 +1,125 @@
+---
+import { reconRows, reportTabs, reportData, reports, banking } from '../data/story';
+const initialTab = reportTabs[0];
+const initialReport = reportData.dec[initialTab];
+const int = (n: number) => n.toLocaleString('en-US', { maximumFractionDigits: 0 });
+---
+<section class="chapter reports" id="reports" data-theme="sand" aria-labelledby="reports-title">
+  <div class="container">
+    <header class="chead">
+      <p class="tag" data-reveal="fade">07 / Reconciliation &amp; reports</p>
+      <div class="chead__row">
+        <h2 id="reports-title" class="h2" data-split="lines">The bank feed meets the books.</h2>
+        <p class="lead" data-reveal="up" data-delay="0.1">Suggested matches wait for a human, then reconcile against statements. Reports read the immutable ledger at one shared cutoff, from trial balance to cash flow and aging.</p>
+      </div>
+    </header>
+
+    <div class="recon" data-recon data-reveal="up" aria-label="Interactive bank matching walkthrough">
+      <div class="recon__head">
+        <div>
+          <p class="panel__label mono">Bank feed → ledger</p>
+          <h3 class="h3">Match the feed to the books.</h3>
+        </div>
+        <p class="recon__note">Invoice, bill, rule, transfer, and credit-card matchers suggest. Confirmations stay human.</p>
+      </div>
+      <div class="recon__rows">
+        {reconRows.map((r, i) => (
+          <div class="rrow" data-recon-row={i}>
+            <div class="rrow__bank">
+              <p class="mono rrow__src">Bank feed</p>
+              <p class="rrow__title">{r.bank}</p>
+              <p class="mono rrow__amt">{r.amount > 0 ? '+' : '−'}${Math.abs(r.amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</p>
+            </div>
+            <div class="rrow__link" aria-hidden="true">
+              <svg viewBox="0 0 64 24" preserveAspectRatio="none">
+                <path class="rrow__base" d="M2 12 H62" />
+                <path class="rrow__path" pathLength="1" d="M2 12 H62" />
+                <path class="rrow__arrow" d="M56 6 L62 12 L56 18" />
+              </svg>
+              <span class="rrow__hint mono">{r.hint}</span>
+            </div>
+            <div class="rrow__ledger">
+              <p class="mono rrow__src">Ledger · {r.entry}</p>
+              <p class="rrow__title">{r.entryLabel}</p>
+              <div class="rrow__action">
+                <button type="button" class="rrow__btn" data-recon-btn={i}>Confirm match</button>
+                <span class="rrow__done mono" data-recon-done hidden><i aria-hidden="true"></i> Reconciled</span>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+      <p class="recon__status" data-recon-status aria-live="polite">3 suggested matches waiting for a human.</p>
+      <details class="drawer drawer--inline recon__more">
+        <summary>
+          <span class="drawer__title">Banking &amp; feeds</span>
+          <span class="drawer__hint mono">9 capabilities</span>
+          <span class="drawer__plus" aria-hidden="true"></span>
+        </summary>
+        <ul class="factlist factlist--two">
+          {banking.map((b) => <li><strong>{b.title}</strong><span>{b.body}</span></li>)}
+        </ul>
+      </details>
+    </div>
+
+    <div class="rep-pin" data-rep-pin>
+      <div class="rep-sticky">
+        <div class="rep" data-reports data-reveal="up">
+          <div class="rep__toolbar">
+        <div class="rep__tabs" role="tablist" aria-label="Report type">
+          {reportTabs.map((t, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`reptab-${i}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              aria-controls="rep-panel"
+              tabindex={i === 0 ? 0 : -1}
+              class:list={['rep__tab', { 'is-active': i === 0 }]}
+              data-rep-tab={t}
+            >{t}</button>
+          ))}
+        </div>
+        <div class="rep__cutoff" role="group" aria-label="Cutoff date">
+          <span class="mono">Cutoff</span>
+          <button type="button" class="cut" data-rep-cut="nov" aria-pressed="false">Nov 30</button>
+          <button type="button" class="cut is-active" data-rep-cut="dec" aria-pressed="true">Dec 31</button>
+        </div>
+      </div>
+
+      <div class="rep__body" id="rep-panel" role="tabpanel" aria-labelledby="reptab-0">
+        <div class="rep__table">
+          <div class="rep__thead mono"><span>Line</span><span class="ta-r">Amount (USD)</span></div>
+          <div class="rep__rows" data-rep-rows>
+            {initialReport.rows.map((r) => (
+              <div class:list={['rep__row', { 'is-total': r.kind === 'total' }]}>
+                <span>{r.label}</span>
+                <span class="mono ta-r">{int(r.value)}</span>
+              </div>
+            ))}
+          </div>
+          <p class="rep__note mono" data-rep-note>{initialReport.note}</p>
+        </div>
+        <figure class="rep__chart">
+          <div class="rep__chartwrap">
+            <svg data-rep-chart viewBox="0 0 420 270" role="img" aria-label={`${initialTab} bar chart at December 31, 2026`}></svg>
+          </div>
+          <figcaption class="mono" data-rep-caption>Wavelength Labs · synthetic sample · USD</figcaption>
+        </figure>
+      </div>
+
+      <details class="drawer drawer--inline rep__more">
+        <summary>
+          <span class="drawer__title">All 20 reports and exports</span>
+          <span class="drawer__hint mono">CSV · PDF</span>
+          <span class="drawer__plus" aria-hidden="true"></span>
+        </summary>
+        <ul class="chips chips--wrap">
+          {reports.map((r) => <li>{r}</li>)}
+        </ul>
+      </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

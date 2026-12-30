@@ -1,0 +1,55 @@
+---
+import { security, instanceCompanies } from '../data/story';
+const first = instanceCompanies.wavelength;
+---
+<section class="chapter security" id="security" data-theme="ink" data-bg="field" aria-labelledby="sec-title">
+  <div class="container">
+    <header class="chead">
+      <p class="tag" data-reveal="fade">08 / Security &amp; isolation</p>
+      <div class="chead__row">
+        <h2 id="sec-title" class="h2" data-split="lines">Security &amp; isolation.</h2>
+      </div>
+    </header>
+
+    <div class="sec__grid" data-reveal="up">
+      <div class="sec__list">
+        {security.map((s, i) => (
+          <details class="sec__item" name="security" open={i === 3}>
+            <summary>
+              <span class="mono sec__num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="sec__title">{s.title}</span>
+              <span class="drawer__plus" aria-hidden="true"></span>
+            </summary>
+            <p>{s.body}</p>
+          </details>
+        ))}
+      </div>
+
+      <aside class="tenant" data-tenant aria-label="Company isolation demo">
+        <div class="tenant__head">
+          <span class="panel__label">Company context</span>
+          <span class="tenant__rls">FORCED RLS</span>
+        </div>
+        <div class="tenant__switcher" role="group" aria-label="Switch company">
+          <button type="button" class="tenant__btn is-active" data-company="wavelength" aria-pressed="true">{instanceCompanies.wavelength.name}</button>
+          <button type="button" class="tenant__btn" data-company="cedar" aria-pressed="false">{instanceCompanies.cedar.name}</button>
+        </div>
+        <div class="tenant__panel" data-tenant-panel aria-live="polite">
+          <span class="tenant__ring" aria-hidden="true"></span>
+          <p class="tenant__tag" data-tenant-tag>{first.tag}</p>
+          <ul class="tenant__rows" data-tenant-rows>
+            {first.entries.map((e) => (
+              <li>
+                <span class="mono tenant__id">{e.id}</span>
+                <span class="tenant__memo">{e.memo}</span>
+                <span class="mono num">{e.amount.toLocaleString('en-US', { maximumFractionDigits: 2 })}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="mono tenant__policyin" data-tenant-policyin>{first.policy}</p>
+          <p class="tenant__note"><span class="tenant__dot" aria-hidden="true"></span>Only this company's rows are visible; the tenant boundary re-scopes every query.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>

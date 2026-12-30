@@ -1,0 +1,62 @@
+---
+import { hero } from '../data/story';
+---
+<section class="hero chapter" id="top" data-theme="ink" data-bg="field" aria-labelledby="hero-title">
+  <div class="hero__stage">
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <p class="tag" data-reveal="fade" data-intro data-delay="0.05">{hero.kicker}</p>
+        <h1 id="hero-title" class="hero__title" data-split="words" data-intro>
+          Every number has a <span class="hero__em">history.</span>
+        </h1>
+        <p class="hero__sub" data-reveal="up" data-intro data-delay="0.24">{hero.subtitle}</p>
+        <div class="hero__ctas" data-reveal="up" data-intro data-delay="0.34">
+          {hero.ctas.map((c) => (
+            <a class:list={['btn', c.primary ? 'btn--primary' : 'btn--ghost']} href={c.href} data-magnetic="0.22">
+              <span>{c.label}</span>
+              <span class="btn__arrow" aria-hidden="true">{c.primary ? '↓' : '→'}</span>
+            </a>
+          ))}
+          <button class="hero__kbtn" type="button" data-palette-open>
+            <kbd>⌘K</kbd>
+            <span>Jump anywhere</span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="hero__slip" aria-label="Illustrative sample journal entry, balanced debit and credit" data-hero-slip>
+        <div class="slip">
+          <div class="slip__head">
+            <span class="slip__id mono">JE-2041</span>
+            <span class="slip__date mono">2026-12-02</span>
+          </div>
+          <p class="slip__memo">Invoice INV-1042 · Alder Creek Co.</p>
+          <div class="slip__rows">
+            <div class="slip__row">
+              <span class="mono slip__dc">Dr</span>
+              <span class="slip__acct">Accounts receivable</span>
+              <span class="mono num">10,600.00</span>
+            </div>
+            <div class="slip__row">
+              <span class="mono slip__dc slip__dc--cr">Cr</span>
+              <span class="slip__acct">Service revenue</span>
+              <span class="mono num">10,600.00</span>
+            </div>
+          </div>
+          <div class="slip__foot">
+            <span class="slip__badge"><i aria-hidden="true"></i> Balanced · Dr = Cr</span>
+            <span class="mono slip__src">canon v2 → PR-8841</span>
+          </div>
+          <svg class="slip__line" viewBox="0 0 320 10" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 5 H320" />
+          </svg>
+        </div>
+      </aside>
+
+      <div class="hero__cue" aria-hidden="true">
+        <span class="mono">Scroll</span>
+        <span class="hero__cue-line"></span>
+      </div>
+    </div>
+  </div>
+</section>

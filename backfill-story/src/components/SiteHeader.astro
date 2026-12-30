@@ -1,0 +1,42 @@
+---
+import { chapters } from '../data/story';
+const path = Astro.url.pathname;
+const onSandbox = path === '/sandbox' || path.startsWith('/sandbox/');
+const nav = [
+  { label: 'Document', href: '/#document' },
+  { label: 'Posting', href: '/#posting' },
+  { label: 'Ledger', href: '/#ledger' },
+  { label: 'Correction', href: '/#correction' },
+  { label: 'Reports', href: '/#reports' },
+  { label: 'API', href: '/#extension' },
+  { label: 'Sandbox', href: '/sandbox/' },
+];
+---
+<header class="hdr" data-theme="ink">
+  <div class="hdr__progress" aria-hidden="true"><span data-progress-bar></span></div>
+  <div class="hdr__inner container">
+    <a class="brand" href="/">
+      <svg class="brand__mark" viewBox="0 0 28 24" aria-hidden="true" focusable="false">
+        <path d="M2 12h7l4-8h12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"/>
+        <path d="M9 12l4 8h12" fill="none" stroke="var(--accent-bright)" stroke-width="2.2" stroke-linecap="square"/>
+      </svg>
+      <span class="brand__name">Numfill</span>
+      <span class="brand__ver">0.2.0 · beta</span>
+    </a>
+    <nav class="hdr__nav" aria-label="Primary">
+      {nav.map((n) => (
+        <a class:list={['hdr__link', { 'is-current': onSandbox && n.href === '/sandbox/' }]} href={n.href} aria-current={onSandbox && n.href === '/sandbox/' ? 'page' : undefined}>{n.label}</a>
+      ))}
+    </nav>
+    <div class="hdr__actions">
+      <button class="hdr__k" type="button" data-palette-open>
+        <span class="hdr__k-label">Jump to</span>
+        <kbd data-kbd-hint>⌘K</kbd>
+      </button>
+    </div>
+  </div>
+  <nav class="hdr__mobile" aria-label="Chapters">
+    {chapters.slice(1).map((c) => <a href={`/#${c.id}`}>{c.short}</a>)}
+    <a href="/sandbox/">Sandbox</a>
+  </nav>
+</header>

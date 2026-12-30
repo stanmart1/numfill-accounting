@@ -1,0 +1,182 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="The correction playground"
+  description="Post an entry, reverse and repost it, close a period, and watch an append-only audit trail grow. A synthetic Wavelength Labs ledger sandbox."
+  page="sandbox"
+>
+  <section class="sandbox chapter" data-theme="ink" data-bg="field" data-sandbox aria-labelledby="sb-title">
+    <div class="container">
+      <header class="sb-head">
+        <p class="tag" data-reveal="fade" data-intro>Sandbox / The correction playground</p>
+        <h1 id="sb-title" class="h2 sb-title" data-split="lines" data-intro>Post it. Correct it. Close it.</h1>
+        <p class="lead sb-lead" data-reveal="up" data-intro data-delay="0.1">
+          A ledger that cannot be rewritten only works if correcting it is easy. Post a sample entry, reverse and repost it at a new amount, close the period, and watch the audit trail keep every step. Synthetic Wavelength Labs data, simulated in your browser.
+        </p>
+        <ul class="sb-steps" aria-label="How this works">
+          <li><span class="mono">01</span> Post a balanced entry</li>
+          <li><span class="mono">02</span> Correct it by reverse &amp; repost</li>
+          <li><span class="mono">03</span> Close the period, then correct forward</li>
+        </ul>
+      </header>
+
+      <div class="lab">
+        <div class="lab__controls">
+          <form class="panel sb-form" data-sb-form>
+            <p class="panel__label mono">Step 01 · New entry</p>
+            <label class="flabel" for="sb-account">Expense account</label>
+            <select id="sb-account" class="field mono" data-sb-account>
+              <option value="Office supplies|6100">Office supplies · 6100</option>
+              <option value="Meals|6200">Meals · 6200</option>
+              <option value="Software|6300">Software · 6300</option>
+            </select>
+            <label class="flabel" for="sb-memo">Memo</label>
+            <input id="sb-memo" class="field" type="text" value="Vendor bill BILL-0318 · Pacific Paper Co." data-sb-memo maxlength="80" />
+            <label class="flabel" for="sb-amount">Amount (USD)</label>
+            <div class="amountfield">
+              <span aria-hidden="true">$</span>
+              <input id="sb-amount" class="mono" type="number" inputmode="decimal" min="0.01" max="999999" step="0.01" value="892.40" data-sb-amount />
+            </div>
+            <button type="submit" class="btn btn--accent" data-sb-post>
+              <span>Post entry</span>
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </button>
+            <p class="sb-hint" data-sb-post-hint aria-live="polite">Posts Dr expense / Cr Accounts payable. Nothing is posted until you press the button.</p>
+          </form>
+
+          <div class="panel sb-form">
+            <p class="panel__label mono">Step 02 &amp; 03 · Correct and close</p>
+            <label class="flabel" for="sb-corr">Corrected amount (USD)</label>
+            <div class="amountfield">
+              <span aria-hidden="true">$</span>
+              <input id="sb-corr" class="mono" type="number" inputmode="decimal" min="0.01" max="999999" step="0.01" value="945.00" data-sb-corr />
+            </div>
+            <div class="sb-btns">
+              <button type="button" class="btn btn--accent" data-sb-reverse disabled>
+                <span>Reverse &amp; repost</span>
+                <span class="btn__arrow" aria-hidden="true">→</span>
+              </button>
+              <button type="button" class="btn btn--ghost" data-sb-close>
+                <span data-sb-close-label>Close Dec 2026</span>
+              </button>
+            </div>
+            <div class="sb-btns sb-btns--minor">
+              <button type="button" class="textbtn" data-sb-reset>Reset the lab</button>
+            </div>
+          </div>
+
+          <div class="panel sb-audit">
+            <div class="panel__head">
+              <p class="panel__label mono">Audit trail</p>
+              <span class="mono sb-audit__count" data-sb-audit-count>0 events</span>
+            </div>
+            <ol class="sb-audit__list" data-sb-audit aria-live="polite">
+              <li class="sb-audit__empty">Nothing has happened yet. Events append here and never disappear.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="lab__stage">
+          <div class="sb-sheet" data-sb-sheet data-period="open">
+            <div class="sheet__head">
+              <span class="mono">General ledger · Wavelength Labs</span>
+              <span class="mono sb-sheet__period" data-sb-period>Dec 2026 · open</span>
+            </div>
+
+            <div class="sb-groups">
+              <div class="cgroup cgroup--empty" data-sb-empty>
+                <p>No entry posted yet. The sheet is waiting for step 01.</p>
+              </div>
+
+              <div class="cgroup cgroup--orig" data-sb-group="orig" hidden>
+                <div class="cgroup__head">
+                  <span class="mono" data-sb-orig-id>JE-9001 · 2026-12-06</span>
+                  <span class="pill pill--posted">original · kept</span>
+                </div>
+                <p class="cgroup__memo" data-sb-orig-memo></p>
+                <div class="cline"><span class="mono cline__dc">Dr</span><span data-sb-orig-acct>Office supplies</span><span class="mono num" data-sb-orig-amt>892.40</span></div>
+                <div class="cline"><span class="mono cline__dc">Cr</span><span>Accounts payable</span><span class="mono num" data-sb-orig-amt2>892.40</span></div>
+              </div>
+
+              <div class="cgroup cgroup--rev" data-sb-group="rev" hidden>
+                <div class="cgroup__head">
+                  <span class="mono" data-sb-rev-id>REV-9002 · 2026-12-18</span>
+                  <span class="pill pill--reversal">reversal appended</span>
+                </div>
+                <p class="cgroup__memo">Reverses the original in full. Nothing is removed.</p>
+                <div class="cline"><span class="mono cline__dc">Cr</span><span data-sb-rev-acct>Office supplies</span><span class="mono num" data-sb-rev-amt>-892.40</span></div>
+                <div class="cline"><span class="mono cline__dc">Dr</span><span>Accounts payable</span><span class="mono num" data-sb-rev-amt2>892.40</span></div>
+              </div>
+
+              <div class="cgroup cgroup--rep" data-sb-group="rep" hidden>
+                <div class="cgroup__head">
+                  <span class="mono" data-sb-rep-id>RPT-9003 · 2026-12-18</span>
+                  <span class="pill pill--repost">repost appended</span>
+                </div>
+                <p class="cgroup__memo" data-sb-rep-memo>Reposts the corrected amount with line-level provenance.</p>
+                <div class="cline"><span class="mono cline__dc">Dr</span><span data-sb-rep-acct>Office supplies</span><span class="mono num" data-sb-rep-amt>945.00</span></div>
+                <div class="cline"><span class="mono cline__dc">Cr</span><span>Accounts payable</span><span class="mono num" data-sb-rep-amt2>945.00</span></div>
+              </div>
+            </div>
+
+            <div class="sheet__foot">
+              <span class="sheet__bal" data-sb-badge><i aria-hidden="true"></i> Dr = Cr · balanced</span>
+              <span class="mono" data-sb-totals>Nothing posted</span>
+            </div>
+
+            <div class="seal sb-seal" data-sb-seal aria-hidden="true">
+              <svg viewBox="0 0 200 200">
+                <circle cx="100" cy="100" r="88" fill="none" stroke="currentColor" stroke-width="4" />
+                <circle cx="100" cy="100" r="74" fill="none" stroke="currentColor" stroke-width="1.2" />
+                <text x="100" y="96" text-anchor="middle" class="seal__big">CLOSED</text>
+                <text x="100" y="124" text-anchor="middle" class="seal__mono">DEC 2026</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="bal sb-bal" aria-label="Debits and credits posted">
+            <div class="bal__head"><span class="mono">Debits posted</span><span class="mono">Credits posted</span></div>
+            <div class="bal__bars" aria-hidden="true">
+              <span class="bal__bar bal__bar--dr" data-sb-bal-dr></span>
+              <span class="bal__bar bal__bar--cr" data-sb-bal-cr></span>
+            </div>
+            <div class="bal__nums">
+              <span class="mono" data-sb-dr-num>$0.00</span>
+              <span class="bal__eq mono">Dr = Cr</span>
+              <span class="mono" data-sb-cr-num>$0.00</span>
+            </div>
+          </div>
+
+          <div class="sb-prov panel" data-sb-prov aria-live="polite">
+            <p class="panel__label mono">Latest provenance</p>
+            <dl class="prov__facts prov__facts--grid">
+              <div><dt>Entry</dt><dd class="mono" data-sb-prov-id></dd></div>
+              <div><dt>Canonical version</dt><dd class="mono" data-sb-prov-canon></dd></div>
+              <div><dt>Policy run</dt><dd class="mono" data-sb-prov-policy></dd></div>
+              <div><dt>Actor</dt><dd class="mono" data-sb-prov-actor>owner@numfill.local</dd></div>
+              <div><dt>Idempotency</dt><dd class="mono" data-sb-prov-idem></dd></div>
+              <div><dt>Causal identity</dt><dd class="mono" data-sb-prov-causal></dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <p class="sb-status" data-sb-status aria-live="polite">Ready. Enter an amount and post the first entry.</p>
+      <p class="illus-note">Interactive walkthrough. This is a front-end simulation of documented Numfill behavior, not the live app.</p>
+    </div>
+  </section>
+
+  <section class="sb-next" data-theme="paper" aria-labelledby="sb-next-title">
+    <div class="container sb-next__inner">
+      <div>
+        <p class="tag">Keep reading</p>
+        <h2 id="sb-next-title" class="h2">The full story, chapter by chapter.</h2>
+      </div>
+      <div class="sb-next__links">
+        <a class="btn btn--accent" href="/#correction"><span>Back to the correction</span><span class="btn__arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</Base>

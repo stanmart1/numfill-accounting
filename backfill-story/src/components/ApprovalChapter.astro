@@ -1,0 +1,99 @@
+---
+import { speedClaims, invoiceLifecycle, sample } from '../data/story';
+---
+<section class="chapter approval" id="approval" data-theme="ink" data-bg="field" aria-labelledby="approval-title">
+  <div class="container">
+    <header class="chead">
+      <p class="tag" data-reveal="fade">02 / The approval</p>
+      <div class="chead__row">
+        <h2 id="approval-title" class="h2" data-split="lines">Built for speed and clarity.</h2>
+        <div data-reveal="up" data-delay="0.1">
+          <p class="lead">A real-time Phoenix LiveView workspace with dark and light themes, inline line-item editors, saved views, and keyboard-friendly navigation.</p>
+          <ul class="chiprow" aria-label="Workspace facts">
+            {speedClaims.map((c) => <li>{c}</li>)}
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <div class="approval__grid">
+      <div class="app" data-app data-app-theme="dark" data-invoice-desk aria-label="Interactive invoice walkthrough">
+        <div class="app__bar">
+          <div class="app__dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          <span class="app__crumb mono">Wavelength Labs / Invoices / INV-1042</span>
+          <span class="app__demo mono" data-inv-demo-state><i aria-hidden="true"></i><span data-inv-demo-label>Auto demo</span></span>
+          <div class="app__tools">
+            <button class="app__themebtn" type="button" data-app-theme-toggle aria-pressed="false">Light mode</button>
+            <button class="app__kbtn" type="button" data-palette-open><kbd>⌘K</kbd><span class="sr-only">Open command palette</span></button>
+          </div>
+        </div>
+        <div class="app__body">
+          <div class="app__head">
+            <div>
+              <p class="app__label mono">Invoice</p>
+              <p class="app__num">INV-1042</p>
+              <p class="app__cust">Alder Creek Co. · issued 2026-12-02 · due 2027-01-01</p>
+            </div>
+            <div class="app__status">
+              <span class="pill pill--status" data-inv-status data-state="draft">draft</span>
+              <span class="app__ver mono" data-inv-version>canonical v2</span>
+            </div>
+          </div>
+
+          <div class="app__lines" role="group" aria-label="Invoice line items">
+            <div class="app__lrow app__lrow--head" aria-hidden="true">
+              <span>Description</span>
+              <span>Qty</span>
+              <span>Rate</span>
+              <span class="ta-r">Amount</span>
+            </div>
+            {sample.invoiceLines.map((l, i) => (
+              <div class="app__lrow" data-line={i}>
+                <span class="app__ldesc">{l.desc}</span>
+                <input class="app__lin mono" type="number" min="1" max="999" step="1" value={l.qty} data-line-qty aria-label={`Quantity for ${l.desc}`} />
+                <input class="app__lin mono" type="number" min="0" max="999999" step="0.01" value={l.rate} data-line-rate aria-label={`Rate for ${l.desc}`} />
+                <span class="mono ta-r app__lamt" data-line-amt>{l.qty * l.rate}</span>
+              </div>
+            ))}
+          </div>
+
+          <div class="app__totals">
+            <div class="app__totalrow"><span>Subtotal</span><span class="mono" data-inv-subtotal></span></div>
+            <div class="app__totalrow app__totalrow--big"><span>Total due</span><span class="mono" data-inv-total></span></div>
+          </div>
+
+          <p class="app__note" data-inv-note aria-live="polite">Interactive demo. Edit the lines or use the action buttons. Nothing is overwritten: a saved edit creates a new canonical version.</p>
+          <div class="app__actions" data-inv-actions></div>
+        </div>
+      </div>
+
+      <div class="approval__side">
+        <div class="panel lifepanel">
+          <p class="panel__label mono">Invoice lifecycle</p>
+          <ol class="life">
+            {invoiceLifecycle.map((r, i) => (
+              <li data-life-row={i}>
+                <span class="mono life__from">{r.from}</span>
+                <span class="life__action mono">→ {r.action} →</span>
+                <span class="mono life__to">{r.to}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <div class="panel logpanel">
+          <div class="panel__head">
+            <p class="panel__label mono">Action log</p>
+            <div class="panel__actions">
+              <button type="button" class="textbtn" data-inv-auto aria-pressed="true">Pause demo</button>
+              <button type="button" class="textbtn" data-inv-reset>Reset</button>
+            </div>
+          </div>
+          <ol class="actionlog" data-inv-log aria-live="polite">
+            <li class="actionlog__empty">Watch the auto demo, or edit the lines and press Submit, Approve, Mark paid, Void, or Delete.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+    <p class="illus-note">Interactive walkthrough. Illustrates the documented invoice lifecycle; not a live app.</p>
+  </div>
+</section>
